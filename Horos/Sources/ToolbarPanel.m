@@ -49,13 +49,19 @@ extern BOOL USETOOLBARPANEL;
 
 static int fixedHeight = 100;
 
+static long effectiveToolbarPanelHeight(void)
+{
+	long hidden = (long)NSStatusBar.systemStatusBar.thickness;
+	return MAX((long)fixedHeight, 80 + hidden);
+}
+
 @implementation ToolbarPanelController
 
 @synthesize viewer;
 
 - (long) fixedHeight
 {
-    return fixedHeight;
+    return effectiveToolbarPanelHeight();
 }
 
 + (long) hiddenHeight {
@@ -63,11 +69,11 @@ static int fixedHeight = 100;
 }
 
 - (long) exposedHeight {
-	return fixedHeight - [ToolbarPanelController hiddenHeight];
+	return effectiveToolbarPanelHeight() - [ToolbarPanelController hiddenHeight];
 }
 
 + (long) exposedHeight {
-	return fixedHeight - [ToolbarPanelController hiddenHeight];
+	return effectiveToolbarPanelHeight() - [ToolbarPanelController hiddenHeight];
 }
 
 + (void) checkForValidToolbar

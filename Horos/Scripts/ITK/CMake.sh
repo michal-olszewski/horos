@@ -33,8 +33,12 @@ mv "$cmake_dir" "$cmake_dir.tmp"
 rm -Rf "$cmake_dir.tmp" "$install_dir.tmp"
 mkdir -p "$cmake_dir"; cd "$cmake_dir"
 
+mkdir -p "$cmake_dir/compat_include"
+echo '#include <math.h>' > "$cmake_dir/compat_include/fp.h"
+
 args=("$PROJECT_DIR/$TARGET_NAME") # -G Xcode
-cxxfs=( -fvisibility=default )
+cfs=( -isystem "$cmake_dir/compat_include" )
+cxxfs=( -fvisibility=default -isystem "$cmake_dir/compat_include" )
 lfs=() # linker flags
 args+=(-DITK_USE_64BITS_IDS=ON)
 args+=(-DBUILD_DOCUMENTATION=OFF)
@@ -57,6 +61,7 @@ args+=(-DModule_ITKLevelSets=ON)
 
 args+=(-DCMAKE_INSTALL_PREFIX="$install_dir")
 args+=(-DITK_INSTALL_INCLUDE_DIR="include")
+args+=(-DITK_USE_SYSTEM_ZLIB=ON)
 
 #args+=(-DITK_USE_SYSTEM_GDCM=ON)
 #args+=(-DGDCM_DIR="$CONFIGURATION_TEMP_DIR/GDCM.build/CMake")
@@ -74,6 +79,10 @@ if [ ! -z "$CLANG_CXX_LANGUAGE_STANDARD" ]; then
     cxxfs+=(-std="$CLANG_CXX_LANGUAGE_STANDARD")
 fi
 
+if [ ${#cfs[@]} -ne 0 ]; then
+    cfss="${cfs[@]}"
+    args+=(-DCMAKE_C_FLAGS="$cfss")
+fi
 if [ ${#cxxfs[@]} -ne 0 ]; then
     cxxfss="${cxxfs[@]}"
     args+=(-DCMAKE_CXX_FLAGS="$cxxfss")

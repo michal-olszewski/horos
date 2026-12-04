@@ -37,9 +37,25 @@
 
 #import <Cocoa/Cocoa.h>
 
+extern const CGFloat HorosToolbarIconMaxDimension;
 
 @interface OsiriXToolbar : NSToolbar {
 
 }
+
+/** Scale an image-only toolbar item's image to fit HorosToolbarIconMaxDimension without mutating shared NSImage caches. */
++ (void)normalizeToolbarItem:(NSToolbarItem *)item;
+
+/** Set a proportionally scaled image (<= HorosToolbarIconMaxDimension) on a toolbar item. */
++ (void)setScaledImage:(NSImage *)image forToolbarItem:(NSToolbarItem *)item;
+
+/** Wrap/attach a custom view to a toolbar item using capsule-safe Auto Layout padding derived from its current frame size. */
++ (void)configureCustomView:(NSView *)view forToolbarItem:(NSToolbarItem *)item;
+
+/** Wrap/attach a custom view to a toolbar item with capsule-safe Auto Layout padding around the given min/max width and height. */
++ (void)configureCustomView:(NSView *)view forToolbarItem:(NSToolbarItem *)item minWidth:(CGFloat)minWidth maxWidth:(CGFloat)maxWidth height:(CGFloat)height;
+
+/** Return the inner custom view if wrapped by OsiriXToolbar, or the item's view directly. */
++ (NSView *)unwrappedCustomViewForToolbarItem:(NSToolbarItem *)item;
 
 @end

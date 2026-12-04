@@ -56,5 +56,32 @@ extern NSRecursiveLock* PapyrusLock;
 	return result;	
 }
 
+-(NSImage *)horos_imageScaledToMaxDimension:(CGFloat)maxDimension
+{
+	if (maxDimension <= 0.0)
+		return self;
+
+	NSSize size = [self size];
+	if (size.width > 0.0 && size.height > 0.0 &&
+		size.width <= maxDimension && size.height <= maxDimension)
+		return self;
+
+	NSSize targetSize;
+	if (size.width <= 0.0 || size.height <= 0.0)
+	{
+		targetSize = NSMakeSize(maxDimension, maxDimension);
+	}
+	else
+	{
+		CGFloat scale = maxDimension / MAX(size.width, size.height);
+		targetSize = NSMakeSize(floor(size.width * scale + 0.5),
+								floor(size.height * scale + 0.5));
+	}
+
+	NSImage *scaled = [[self copy] autorelease];
+	[scaled setSize:targetSize];
+	return scaled;
+}
+
 @end
 

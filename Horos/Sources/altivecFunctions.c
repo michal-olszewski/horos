@@ -52,6 +52,10 @@
 =========================================================================*/
 
 #include "altivecFunctions.h"
+#include <math.h>
+#if __arm64__
+#include <arm_neon.h>
+#endif
 
 #if __ppc__ || __ppc64__
 // ALTIVEC FUNCTIONS
@@ -191,6 +195,60 @@ void vmin8Intel( vUInt8 *a, vUInt8 *b, vUInt8 *r, long size)
 }
 
 #elif __arm64__
+
+void vmaxARM( vFloat *a, vFloat *b, vFloat *r, long size)
+{
+	long i = size / 4;
+	float32x4_t *fa = (float32x4_t *)a;
+	float32x4_t *fb = (float32x4_t *)b;
+	float32x4_t *fr = (float32x4_t *)r;
+
+	while (i-- > 0)
+	{
+		*fr++ = vmaxq_f32(*fa++, *fb++);
+	}
+
+	long rem = size & 3;
+	if (rem > 0)
+	{
+		float *sa = (float *)fa;
+		float *sb = (float *)fb;
+		float *sr = (float *)fr;
+		while (rem-- > 0)
+		{
+			float va = *sa++;
+			float vb = *sb++;
+			*sr++ = (va > vb) ? va : vb;
+		}
+	}
+}
+
+void vminARM( vFloat *a, vFloat *b, vFloat *r, long size)
+{
+	long i = size / 4;
+	float32x4_t *fa = (float32x4_t *)a;
+	float32x4_t *fb = (float32x4_t *)b;
+	float32x4_t *fr = (float32x4_t *)r;
+
+	while (i-- > 0)
+	{
+		*fr++ = vminq_f32(*fa++, *fb++);
+	}
+
+	long rem = size & 3;
+	if (rem > 0)
+	{
+		float *sa = (float *)fa;
+		float *sb = (float *)fb;
+		float *sr = (float *)fr;
+		while (rem-- > 0)
+		{
+			float va = *sa++;
+			float vb = *sb++;
+			*sr++ = (va < vb) ? va : vb;
+		}
+	}
+}
 
 void vmax8ARM( vUInt8 *a, vUInt8 *b, vUInt8 *r, long size)
 {

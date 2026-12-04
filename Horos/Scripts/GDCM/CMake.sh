@@ -49,9 +49,12 @@ args+=(-DGDCM_USE_SYSTEM_OPENJPEG=ON)
 args+=(-DCMAKE_IGNORE_PATH="/opt/local/include;/opt/local/lib")
 
 openjpeg_install="$CONFIGURATION_TEMP_DIR/OpenJPEG.build/Install"
-openjpeg_include="$openjpeg_install/include/openjpeg-2.5"
-if [ ! -d "$openjpeg_include" ]; then
+if [ -d "$openjpeg_install/include/openjpeg-2.5" ]; then
+    openjpeg_include="$openjpeg_install/include/openjpeg-2.5"
+elif [ -d "$openjpeg_install/include/openjpeg-2.3" ]; then
     openjpeg_include="$openjpeg_install/include/openjpeg-2.3"
+else
+    openjpeg_include="$openjpeg_install/include/OpenJPEG"
 fi
 args+=(-DOPENJPEG_LIBRARIES="$openjpeg_install/lib/libopenjp2.a")
 args+=(-DOPENJPEG_INCLUDE_DIRS="$openjpeg_include")

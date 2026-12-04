@@ -102,6 +102,7 @@
 #import "PluginManager.h"
 #import "PluginManagerController.h"
 #import "N2OpenGLViewWithSplitsWindow.h"
+#import "OsiriXToolbar.h"
 #import "XMLController.h"
 #import "WebPortalConnection.h"
 #import "Notifications.h"
@@ -18942,10 +18943,7 @@ restart:
                     break;
             }
             
-            [item setView: reportTemplatesView];
-            
-            [item setMinSize: NSMakeSize(NSWidth([reportTemplatesView frame]), NSHeight([reportTemplatesView frame]))];
-            [item setMaxSize: NSMakeSize(NSWidth([reportTemplatesView frame]), NSHeight([reportTemplatesView frame]))];
+            [OsiriXToolbar configureCustomView: reportTemplatesView forToolbarItem: item];
             
             reportToolbarItemType = -1;
         }
@@ -18966,10 +18964,10 @@ restart:
             if (!icon)
                 icon = [self reportIcon];	// Keep this line! Because item can be nil! see updateReportToolbarIcon function
             
-            [item setImage:icon];
+            [OsiriXToolbar setScaledImage:icon forToolbarItem:item];
         }
 #else
-        [item setImage:[NSImage imageNamed:@"Report.icns"]];
+        [OsiriXToolbar setScaledImage:[NSImage imageNamed:@"Report.icns"] forToolbarItem:item];
 #endif
     }
     @catch (NSException * e)
@@ -19037,7 +19035,7 @@ restart:
         {
             if([event modifierFlags] & NSAlternateKeyMask)
             {
-                [toolbarItem setImage: [NSImage imageNamed: OpenKeyImagesToolbarItemIdentifier]];
+                [OsiriXToolbar setScaledImage: [NSImage imageNamed: OpenKeyImagesToolbarItemIdentifier] forToolbarItem: toolbarItem];
                 [toolbarItem setAction: @selector(viewerDICOMKeyImages:)];
                 
                 [toolbarItem setLabel: NSLocalizedString(@"Keys", nil)];
@@ -19046,7 +19044,7 @@ restart:
             }
             else if([event modifierFlags] & NSShiftKeyMask)
             {
-                [toolbarItem setImage: [NSImage imageNamed: OpenROIsToolbarItemIdentifier]];
+                [OsiriXToolbar setScaledImage: [NSImage imageNamed: OpenROIsToolbarItemIdentifier] forToolbarItem: toolbarItem];
                 [toolbarItem setAction: @selector(viewerDICOMROIsImages:)];
                 
                 [toolbarItem setLabel: NSLocalizedString(@"ROIs", nil)];
@@ -19055,7 +19053,7 @@ restart:
             }
             else
             {
-                [toolbarItem setImage: [NSImage imageNamed: OpenKeyImagesAndROIsToolbarItemIdentifier]];
+                [OsiriXToolbar setScaledImage: [NSImage imageNamed: OpenKeyImagesAndROIsToolbarItemIdentifier] forToolbarItem: toolbarItem];
                 [toolbarItem setAction: @selector(viewerKeyImagesAndROIsImages:)];
                 
                 [toolbarItem setLabel: NSLocalizedString(@"ROIs & Keys", nil)];
@@ -19068,7 +19066,7 @@ restart:
         {
             if([event modifierFlags] & NSAlternateKeyMask)
             {
-                [toolbarItem setImage: [NSImage imageNamed: ExportROIAndKeyImagesToolbarItemIdentifier]];
+                [OsiriXToolbar setScaledImage: [NSImage imageNamed: ExportROIAndKeyImagesToolbarItemIdentifier] forToolbarItem: toolbarItem];
                 [toolbarItem setAction: @selector(exportROIAndKeyImagesAsDICOMSeries:)];
                 
                 [toolbarItem setLabel: NSLocalizedString(@"Export Keys", nil)];
@@ -19077,7 +19075,7 @@ restart:
             }
             else if([event modifierFlags] & NSShiftKeyMask)
             {
-                [toolbarItem setImage: [NSImage imageNamed: ExportROIAndKeyImagesToolbarItemIdentifier]];
+                [OsiriXToolbar setScaledImage: [NSImage imageNamed: ExportROIAndKeyImagesToolbarItemIdentifier] forToolbarItem: toolbarItem];
                 [toolbarItem setAction: @selector(exportROIAndKeyImagesAsDICOMSeries:)];
                 
                 [toolbarItem setLabel: NSLocalizedString(@"Export ROIs", nil)];
@@ -19086,7 +19084,7 @@ restart:
             }
             else
             {
-                [toolbarItem setImage: [NSImage imageNamed: ExportROIAndKeyImagesToolbarItemIdentifier]];
+                [OsiriXToolbar setScaledImage: [NSImage imageNamed: ExportROIAndKeyImagesToolbarItemIdentifier] forToolbarItem: toolbarItem];
                 [toolbarItem setAction: @selector(exportROIAndKeyImagesAsDICOMSeries:)];
                 
                 [toolbarItem setLabel: NSLocalizedString(@"Export ROIs & Keys", nil)];
@@ -19363,9 +19361,7 @@ restart:
         [toolbarItem setToolTip: NSLocalizedString(@"Search", nil)];
         
         // Use a custom view, a text field, for the search item 
-        [toolbarItem setView: searchView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([searchView frame]), NSHeight([searchView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([searchView frame])+100, NSHeight([searchView frame]))];
+        [OsiriXToolbar configureCustomView: searchView forToolbarItem: toolbarItem minWidth: NSWidth([searchView frame]) maxWidth: NSWidth([searchView frame]) + 100 height: NSHeight([searchView frame])];
     }
     else if ([itemIdent isEqualToString: TimeIntervalToolbarItemIdentifier])
     {
@@ -19374,9 +19370,7 @@ restart:
         [toolbarItem setToolTip: NSLocalizedString(@"Time Interval", nil)];
         
         // Use a custom view, a text field, for the search item 
-        [toolbarItem setView: timeIntervalView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([timeIntervalView frame]), NSHeight([timeIntervalView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([timeIntervalView frame]), NSHeight([timeIntervalView frame]))];
+        [OsiriXToolbar configureCustomView: timeIntervalView forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: ModalityFilterToolbarItemIdentifier])
     {
@@ -19385,9 +19379,7 @@ restart:
         [toolbarItem setToolTip: NSLocalizedString(@"Modality", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: modalityFilterView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([modalityFilterView frame]), NSHeight([modalityFilterView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([modalityFilterView frame]), NSHeight([modalityFilterView frame]))];
+        [OsiriXToolbar configureCustomView: modalityFilterView forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: ResetSplitViewsItemIdentifier])
     {
@@ -19445,6 +19437,8 @@ restart:
             }
         }
     }
+    
+    [OsiriXToolbar normalizeToolbarItem: toolbarItem];
     
     return toolbarItem;
 }

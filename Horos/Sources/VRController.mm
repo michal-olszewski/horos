@@ -36,6 +36,7 @@
  ============================================================================*/
 
 #import "options.h"
+#import "OsiriXToolbar.h"
 
 #import "AppController.h"
 #import "VRController.h"
@@ -1805,8 +1806,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Shading Properties",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: shadingView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([shadingView frame]), NSHeight([shadingView frame]))];
+        [OsiriXToolbar configureCustomView: shadingView forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: EngineToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1815,9 +1815,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Engine",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: engineView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([engineView frame]), NSHeight([engineView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([engineView frame]), NSHeight([engineView frame]))];
+        [OsiriXToolbar configureCustomView: engineView forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: PerspectiveToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1826,8 +1824,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Perspective Properties",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: perspectiveView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([perspectiveView frame]), NSHeight([perspectiveView frame]))];
+        [OsiriXToolbar configureCustomView: perspectiveView forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: QTExportToolbarItemIdentifier]) {
         
@@ -1899,9 +1896,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Change the WL/WW & CLUT & Opacity",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: WLWWView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
+        [OsiriXToolbar configureCustomView: WLWWView forToolbarItem: toolbarItem];
         
         [[wlwwPopup cell] setUsesItemFromMenu:YES];
     }
@@ -1912,9 +1907,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip:NSLocalizedString( @"4D Player",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: movieView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([movieView frame]), NSHeight([movieView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([movieView frame]),NSHeight([movieView frame]))];
+        [OsiriXToolbar configureCustomView: movieView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: OrientationsViewToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1923,9 +1916,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Orientations", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: OrientationsView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([OrientationsView frame]), NSHeight([OrientationsView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([OrientationsView frame]), NSHeight([OrientationsView frame]))];
+        [OsiriXToolbar configureCustomView: OrientationsView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: ConvolutionViewToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1934,9 +1925,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Filters", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: convolutionView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([convolutionView frame]), NSHeight([convolutionView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([convolutionView frame]), NSHeight([convolutionView frame]))];
+        [OsiriXToolbar configureCustomView: convolutionView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: BackgroundColorViewToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1944,9 +1933,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Background", nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"Background Color", nil)];
         
-        [toolbarItem setView: BackgroundColorView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([BackgroundColorView frame]), NSHeight([BackgroundColorView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([BackgroundColorView frame]), NSHeight([BackgroundColorView frame]))];
+        [OsiriXToolbar configureCustomView: BackgroundColorView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: ScissorStateToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1954,9 +1941,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Scissor State", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: scissorStateView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([scissorStateView frame]), NSHeight([scissorStateView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([scissorStateView frame]), NSHeight([scissorStateView frame]))];
+        [OsiriXToolbar configureCustomView: scissorStateView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: BlendingToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1965,8 +1950,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Fusion Mode and Percentage",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: BlendingView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([BlendingView frame]), NSHeight([BlendingView frame]))];
+        [OsiriXToolbar configureCustomView: BlendingView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: ModeToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1975,8 +1959,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip: NSLocalizedString(@"Mode",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: modeView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([modeView frame]), NSHeight([modeView frame]))];
+        [OsiriXToolbar configureCustomView: modeView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: LODToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -1985,8 +1968,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setToolTip:NSLocalizedString( @"Change Level of Detail",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: LODView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([LODView frame]), NSHeight([LODView frame]))];
+        [OsiriXToolbar configureCustomView: LODView forToolbarItem: toolbarItem];
         
         [[wlwwPopup cell] setUsesItemFromMenu:YES];
     }
@@ -1997,9 +1979,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Mouse button function",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: toolsView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
+        [OsiriXToolbar configureCustomView: toolsView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: FlyThruToolbarItemIdentifier])
     {
@@ -2036,8 +2016,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setPaletteLabel:NSLocalizedString( @"Clipping",nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"Clipping",nil)];
         
-        [toolbarItem setView: ClippingRangeView];
-        [toolbarItem setMinSize: NSMakeSize(NSWidth([ClippingRangeView frame]), NSHeight([ClippingRangeView frame]))];
+        [OsiriXToolbar configureCustomView: ClippingRangeView forToolbarItem: toolbarItem];
     }
     else if( [itemIdent isEqualToString: CLUTEditorsViewToolbarItemIdentifier])
     {
@@ -2045,8 +2024,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         [toolbarItem setPaletteLabel:NSLocalizedString( @"CLUT Editor",nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"CLUT Editor",nil)];
         
-        [toolbarItem setView: CLUTEditorsView];
-        [toolbarItem setMinSize: NSMakeSize(NSWidth([CLUTEditorsView frame]), NSHeight([CLUTEditorsView frame]))];
+        [OsiriXToolbar configureCustomView: CLUTEditorsView forToolbarItem: toolbarItem];
     }
     else
         toolbarItem = nil;
@@ -2062,6 +2040,7 @@ static NSString*	CLUTEditorsViewToolbarItemIdentifier = @"CLUTEditors";
         }
     }
     
+    [OsiriXToolbar normalizeToolbarItem: toolbarItem];
     return toolbarItem;
 }
 

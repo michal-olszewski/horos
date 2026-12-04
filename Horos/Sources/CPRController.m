@@ -36,6 +36,7 @@
  ============================================================================*/
 
 #import "options.h"
+#import "OsiriXToolbar.h"
 
 #import "CPRController.h"
 #import "BrowserController.h"
@@ -3850,8 +3851,7 @@ static float deg2rad = M_PI / 180.0;
         [toolbarItem setLabel: NSLocalizedString(@"LOD",nil)];
         [toolbarItem setPaletteLabel:NSLocalizedString( @"LOD",nil)];
         
-        [toolbarItem setView: tbLOD];
-        [toolbarItem setMinSize: NSMakeSize(NSWidth([tbLOD frame]), NSHeight([tbLOD frame]))];
+        [OsiriXToolbar configureCustomView: tbLOD forToolbarItem: toolbarItem];
     }
     else
 	if ([itemIdent isEqualToString: @"tbCPRType"])
@@ -3859,32 +3859,28 @@ static float deg2rad = M_PI / 180.0;
 		[toolbarItem setLabel: NSLocalizedString(@"Reformation Type",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Reformation Type",nil)];
 		
-		[toolbarItem setView: tbCPRType];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbCPRType frame]), NSHeight([tbCPRType frame]))];
+		[OsiriXToolbar configureCustomView: tbCPRType forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: @"tbCPRPathMode"])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Path Mode",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Path Mode",nil)];
 		
-		[toolbarItem setView: tbCPRPathMode];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbCPRPathMode frame]), NSHeight([tbCPRPathMode frame]))];
+		[OsiriXToolbar configureCustomView: tbCPRPathMode forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: @"tbViewsPosition"])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Views",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Views",nil)];
 		
-		[toolbarItem setView: tbViewsPosition];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbViewsPosition frame]), NSHeight([tbViewsPosition frame]))];
+		[OsiriXToolbar configureCustomView: tbViewsPosition forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: @"tbStraightenedCPRAngle"])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Curved MPR Angle",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Curved MPR Angle",nil)];
 		
-		[toolbarItem setView: tbStraightenedCPRAngle];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbStraightenedCPRAngle frame]), NSHeight([tbStraightenedCPRAngle frame]))];
+		[OsiriXToolbar configureCustomView: tbStraightenedCPRAngle forToolbarItem: toolbarItem];
     }    
 	else if ([itemIdent isEqualToString: @"Reset.pdf"])
 	{
@@ -3941,25 +3937,21 @@ static float deg2rad = M_PI / 180.0;
 		[toolbarItem setLabel: NSLocalizedString(@"Thick Slab",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Thick Slab",nil)];
 		
-		[toolbarItem setView: tbThickSlab];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbThickSlab frame]), NSHeight([tbThickSlab frame]))];
-        [toolbarItem setMaxSize: NSMakeSize(2*NSWidth([tbThickSlab frame]), NSHeight([tbThickSlab frame]))];
+		[OsiriXToolbar configureCustomView: tbThickSlab forToolbarItem: toolbarItem minWidth: NSWidth([tbThickSlab frame]) maxWidth: 2 * NSWidth([tbThickSlab frame]) height: NSHeight([tbThickSlab frame])];
     }
 	else if ([itemIdent isEqualToString: @"tbWLWW"])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"WL & WW",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"WL & WW",nil)];
 		
-		[toolbarItem setView: tbWLWW];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbWLWW frame]), NSHeight([tbWLWW frame]))];
+		[OsiriXToolbar configureCustomView: tbWLWW forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: @"tbTools"])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Tools",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Tools",nil)];
 		
-		[toolbarItem setView: tbTools];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbTools frame]), NSHeight([tbTools frame]))];
+		[OsiriXToolbar configureCustomView: tbTools forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: @"tbPathAssistant"])
 	{
@@ -3967,24 +3959,21 @@ static float deg2rad = M_PI / 180.0;
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Path Assistant",nil)];
 		[toolbarItem setToolTip:NSLocalizedString(@"Automatically finds a path between two points", nil)];
 		
-		[toolbarItem setView: tbPathAssistant];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbPathAssistant frame]), NSHeight([tbPathAssistant frame]))];
+		[OsiriXToolbar configureCustomView: tbPathAssistant forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: @"tbHighRes"])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Resolution",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Resolution",nil)];
 		
-		[toolbarItem setView: tbHighResolution];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbHighResolution frame]), NSHeight([tbHighResolution frame]))];
+		[OsiriXToolbar configureCustomView: tbHighResolution forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: @"tbInterpolationMode"])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Interpolation Mode",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Interpolation Mode",nil)];
 		
-		[toolbarItem setView: tbInterpolationMode];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbInterpolationMode frame]), NSHeight([tbInterpolationMode frame]))];
+		[OsiriXToolbar configureCustomView: tbInterpolationMode forToolbarItem: toolbarItem];
     }
 //	else if ([itemIdent isEqualToString: @"tbMovie"])
 //	{
@@ -4006,8 +3995,7 @@ static float deg2rad = M_PI / 180.0;
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Axis Colors",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Axis Colors",nil)];
-		[toolbarItem setView: tbAxisColors];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbAxisColors frame]), NSHeight([tbAxisColors frame]))];
+		[OsiriXToolbar configureCustomView: tbAxisColors forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString:@"AxisShowHide"])
 	{
@@ -4053,8 +4041,7 @@ static float deg2rad = M_PI / 180.0;
 		[toolbarItem setLabel: NSLocalizedString(@"Sync Zoom",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Sync Zoom",nil)];
 		
-		[toolbarItem setView: tbSyncZoomLevel];
-		[toolbarItem setMinSize: NSMakeSize(NSWidth([tbSyncZoomLevel frame]), NSHeight([tbSyncZoomLevel frame]))];
+		[OsiriXToolbar configureCustomView: tbSyncZoomLevel forToolbarItem: toolbarItem];
     }
 	else
 	{
@@ -4072,6 +4059,7 @@ static float deg2rad = M_PI / 180.0;
         }
     }
     
+	[OsiriXToolbar normalizeToolbarItem: toolbarItem];
 	return toolbarItem;
 }
 

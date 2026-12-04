@@ -13,6 +13,7 @@
 =========================================================================*/
 
 #import "StructuredReportController.h"
+#import "OsiriXToolbar.h"
 
 #import "browserController.h"
 #import "StructuredReport.h"
@@ -187,9 +188,7 @@ static NSString *addKeyImagesToolbarIdentifier = @"smallKeyPlus.tif";
 		[toolbarItem setLabel: NSLocalizedString(@"View Report", nil)];
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"Report Style", nil)];
 		[toolbarItem setToolTip: NSLocalizedString(@"View Report as html, xml, DICOM", nil)];
-		[toolbarItem setView:viewControl];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([viewControl frame]), NSHeight([viewControl frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([viewControl frame]), NSHeight([viewControl frame]))];
+		[OsiriXToolbar configureCustomView: viewControl forToolbarItem: toolbarItem];
 	}
 	else if ([itemIdent isEqualToString: keyImagesToolbarIdentifier]) {
 		[toolbarItem setImage:[NSImage imageNamed:keyImagesToolbarIdentifier]];
@@ -205,6 +204,7 @@ static NSString *addKeyImagesToolbarIdentifier = @"smallKeyPlus.tif";
 		[toolbarItem setToolTip: NSLocalizedString(@"Add Key Images", nil)];
 		[toolbarItem setAction:@selector(addKeyImages:)];
 	}
+	[OsiriXToolbar normalizeToolbarItem: toolbarItem];
 	return [toolbarItem autorelease];
 }
 
