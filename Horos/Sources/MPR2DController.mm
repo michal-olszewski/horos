@@ -38,6 +38,7 @@
 =========================================================================*/
 
 #import "MPR2DController.h"
+#import "OsiriXToolbar.h"
 #import "MPR2DView.h"
 #import "DCMView.h"
 #import "NSFullScreenWindow.h"
@@ -978,9 +979,7 @@ static NSString*	MailToolbarItemIdentifier		= @"Mail.icns";
 		[toolbarItem setLabel: NSLocalizedString(@"iPhoto",nil)];
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"iPhoto",nil)];
 		[toolbarItem setToolTip: NSLocalizedString(@"Export this series to iPhoto",nil)];
-		[toolbarItem setView: iPhotoView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([iPhotoView frame]), NSHeight([iPhotoView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([iPhotoView frame]), NSHeight([iPhotoView frame]))];
+		[OsiriXToolbar configureCustomView: iPhotoView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqual: MailToolbarItemIdentifier])
 	{
@@ -1005,8 +1004,7 @@ static NSString*	MailToolbarItemIdentifier		= @"Mail.icns";
 		[toolbarItem setLabel: NSLocalizedString(@"WL/WW & CLUT",nil)];
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"WL/WW & CLUT",nil)];
 		[toolbarItem setToolTip: NSLocalizedString(@"Modify WL/WW & CLUT",nil)];
-		[toolbarItem setView: WLWWView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
+		[OsiriXToolbar configureCustomView: WLWWView forToolbarItem: toolbarItem];
         [[wlwwPopup cell] setUsesItemFromMenu:YES];
     }
 	else if([itemIdent isEqual: ToolsToolbarItemIdentifier])
@@ -1014,42 +1012,34 @@ static NSString*	MailToolbarItemIdentifier		= @"Mail.icns";
 		[toolbarItem setLabel: NSLocalizedString(@"Mouse button function",nil)];
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"Mouse button function",nil)];
 		[toolbarItem setToolTip:NSLocalizedString( @"Change the mouse function",nil)];
-		[toolbarItem setView: toolsView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
+		[OsiriXToolbar configureCustomView: toolsView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqual: ThickSlabToolbarItemIdentifier])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Thick Slab", @"Thick Slab")];
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"Thick Slab", @"Thick Slab")];
-		[toolbarItem setView: ThickSlabView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([ThickSlabView frame]) + 100, NSHeight([ThickSlabView frame]))];
+		[OsiriXToolbar configureCustomView: ThickSlabView forToolbarItem: toolbarItem minWidth: NSWidth([ThickSlabView frame]) maxWidth: NSWidth([ThickSlabView frame]) + 100 height: NSHeight([ThickSlabView frame])];
     }
 	 else if([itemIdent isEqual: BlendingToolbarItemIdentifier])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"Fusion",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"Fusion",nil)];
 		[toolbarItem setToolTip: NSLocalizedString(@"Fusion Mode and Percentage",nil)];
-		[toolbarItem setView: BlendingView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([BlendingView frame]), NSHeight([BlendingView frame]))];
+		[OsiriXToolbar configureCustomView: BlendingView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqual: MovieToolbarItemIdentifier])
 	{
 		[toolbarItem setLabel: NSLocalizedString(@"4D Player",nil)];
 		[toolbarItem setPaletteLabel:NSLocalizedString( @"4D Player",nil)];
 		[toolbarItem setToolTip:NSLocalizedString( @"4D Player",nil)];
-		[toolbarItem setView: movieView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([movieView frame]), NSHeight([movieView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([movieView frame]),NSHeight([movieView frame]))];
+		[OsiriXToolbar configureCustomView: movieView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqualToString: OrientationToolbarItemIdentifier])
 	 {
 		[toolbarItem setLabel: NSLocalizedString(@"Orientation", nil)];
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"Orientation", nil)];
 		[toolbarItem setToolTip: NSLocalizedString(@"Orientation", nil)];
-		[toolbarItem setView: orientationView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([orientationView frame]), NSHeight([orientationView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([orientationView frame]), NSHeight([orientationView frame]))];
+		[OsiriXToolbar configureCustomView: orientationView forToolbarItem: toolbarItem];
 	}
     else
 		{
@@ -1057,6 +1047,7 @@ static NSString*	MailToolbarItemIdentifier		= @"Mail.icns";
 			toolbarItem = nil;
 		}
 	
+	[OsiriXToolbar normalizeToolbarItem: toolbarItem];
 	return [toolbarItem autorelease];
 }
 

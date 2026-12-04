@@ -36,6 +36,7 @@
  ============================================================================*/
 
 #import "OrthogonalMPRViewer.h"
+#import "OsiriXToolbar.h"
 #import "EndoscopyViewer.h"
 #import "EndoscopyMPRView.h"
 #import "DICOMExport.h"
@@ -930,9 +931,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         [toolbarItem setPaletteLabel: NSLocalizedString(@"3D Mouse button function",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: tools3DView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([tools3DView frame]), NSHeight([tools3DView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([tools3DView frame]),NSHeight([tools3DView frame]))];
+        [OsiriXToolbar configureCustomView: tools3DView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: endoMPRToolsToolbarItemIdentifier])
     {
@@ -941,9 +940,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         [toolbarItem setPaletteLabel: NSLocalizedString(@"MPR Mouse button function",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: tools2DView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([tools2DView frame]), NSHeight([tools2DView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([tools2DView frame]),NSHeight([tools2DView frame]))];
+        [OsiriXToolbar configureCustomView: tools2DView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: FlyThruToolbarItemIdentifier])
     {
@@ -964,9 +961,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         [toolbarItem setToolTip: NSLocalizedString(@"Engine",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: engineView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([engineView frame]), NSHeight([engineView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([engineView frame]), NSHeight([engineView frame]))];
+        [OsiriXToolbar configureCustomView: engineView forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: CroppingToolbarItemIdentifier])
     {
@@ -985,9 +980,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         [toolbarItem setToolTip: NSLocalizedString(@"Change the WL/WW & CLUT & Opacity in the 3D view",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: WLWW3DView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWW3DView frame]), NSHeight([WLWW3DView frame]))];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWW3DView frame]), NSHeight([WLWW3DView frame]))];
+        [OsiriXToolbar configureCustomView: WLWW3DView forToolbarItem: toolbarItem];
         
         [[[vrController wlwwPopup] cell] setUsesItemFromMenu:YES];
     }
@@ -999,9 +992,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         [toolbarItem setToolTip: NSLocalizedString(@"Change the WL/WW & CLUT & Opacity in the MPR views",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: WLWW2DView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWW2DView frame]), NSHeight([WLWW2DView frame]))];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWW2DView frame]), NSHeight([WLWW2DView frame]))];
+        [OsiriXToolbar configureCustomView: WLWW2DView forToolbarItem: toolbarItem];
         
         [[[vrController wlwwPopup] cell] setUsesItemFromMenu:YES];
     }
@@ -1023,8 +1014,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         [toolbarItem setToolTip: NSLocalizedString(@"Shading Properties",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: shadingView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([shadingView frame]), NSHeight([shadingView frame]))];
+        [OsiriXToolbar configureCustomView: shadingView forToolbarItem: toolbarItem];
     }
     //	else if([itemIdent isEqualToString: CenterlineToolbarItemIdentifier])
     //	{
@@ -1045,8 +1035,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         [toolbarItem setToolTip:NSLocalizedString( @"Change Level of Detail",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: LODView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([LODView frame]), NSHeight([LODView frame]))];
+        [OsiriXToolbar configureCustomView: LODView forToolbarItem: toolbarItem];
         
         //[[wlwwPopup cell] setUsesItemFromMenu:YES];
     }
@@ -1080,6 +1069,7 @@ static NSString*	PathAssistantToolbarItemIdentifier		= @"PathAssistant";
         }
     }
     
+    [OsiriXToolbar normalizeToolbarItem: toolbarItem];
     return toolbarItem;
 }
 

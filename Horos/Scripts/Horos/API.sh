@@ -25,4 +25,18 @@ done
 cd "$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/OsiriX Headers.framework"
 sed -i '' "s/org.horosproject.OsiriX\ Headers/org.horosproject.OsiriXHeaders/" "Versions/A/Resources/Info.plist"
 
+if [ "${CODE_SIGNING_ALLOWED:-YES}" != "NO" ]; then
+    sign_identity="${EXPANDED_CODE_SIGN_IDENTITY:-${CODE_SIGN_IDENTITY:--}}"
+    if [ -z "$sign_identity" ]; then
+        sign_identity="-"
+    fi
+    codesign_args=(--force --sign "$sign_identity" --options runtime)
+    if [ "$sign_identity" = "-" ]; then
+        codesign_args+=(--timestamp=none)
+    fi
+    for alt in "${alts[@]}"; do
+        codesign "${codesign_args[@]}" "$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/$alt.framework/Versions/A"
+    done
+fi
+
 exit 0

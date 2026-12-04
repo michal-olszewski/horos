@@ -49,6 +49,7 @@
 
 #include <CoreFoundation/CoreFoundation.h>
 #include <IOKit/IOKitLib.h>
+#import <Metal/Metal.h>
 
 #import "url.h"
 
@@ -206,100 +207,82 @@ static NSHost *currentHost = nil;
 + (mach_vm_size_t) GPUModelVRAMInfo
 {
     io_iterator_t Iterator;
-    kern_return_t err = IOServiceGetMatchingServices(kIOMasterPortDefault, IOServiceMatching("IOPCIDevice"), &Iterator);
-    if (err != KERN_SUCCESS)
+    kern_return_t err = IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching("IOPCIDevice"), &Iterator);
+    if (err == KERN_SUCCESS)
     {
-        NSLog(@"IOServiceGetMatchingServices failed: %u\n", err);
-        return -1;
-    }
-    
-    for (io_service_t Device; IOIteratorIsValid(Iterator) && (Device = IOIteratorNext(Iterator)); IOObjectRelease(Device))
-    {
-        CFStringRef Name = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("IOName"), kCFAllocatorDefault, kNilOptions);
-        if (Name)
+        for (io_service_t Device; IOIteratorIsValid(Iterator) && (Device = IOIteratorNext(Iterator)); IOObjectRelease(Device))
         {
-            if (CFStringCompare(Name, CFSTR("display"), 0) == kCFCompareEqualTo)
+            CFStringRef Name = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("IOName"), kCFAllocatorDefault, kNilOptions);
+            if (Name)
             {
-                CFDataRef Model = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("model"), kCFAllocatorDefault, kNilOptions);
-                if (Model)
+                if (CFStringCompare(Name, CFSTR("display"), 0) == kCFCompareEqualTo)
                 {
-                    _Bool ValueInBytes = TRUE;
-                    CFTypeRef VRAMSize = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("VRAM,totalsize"), kCFAllocatorDefault, kIORegistryIterateRecursively); //As it could be in a child
-                    if (!VRAMSize)
+                    CFDataRef Model = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("model"), kCFAllocatorDefault, kNilOptions);
+                    if (Model)
                     {
-                        ValueInBytes = FALSE;
-                        VRAMSize = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("VRAM,totalMB"), kCFAllocatorDefault, kIORegistryIterateRecursively); //As it could be in a child
-                    }
-                    
-                    if (VRAMSize)
-                    {
-                        mach_vm_size_t Size = 0;
-                        CFTypeID Type = CFGetTypeID(VRAMSize);
-                        if (Type == CFDataGetTypeID())
-                            Size = (CFDataGetLength(VRAMSize) == sizeof(uint32_t) ? (mach_vm_size_t)*(const uint32_t*)CFDataGetBytePtr(VRAMSize)
-                                    : *(const uint64_t*)CFDataGetBytePtr(VRAMSize));
-                        else if (Type == CFNumberGetTypeID())
-                            CFNumberGetValue(VRAMSize, kCFNumberSInt64Type, &Size);
+                        _Bool ValueInBytes = TRUE;
+                        CFTypeRef VRAMSize = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("VRAM,totalsize"), kCFAllocatorDefault, kIORegistryIterateRecursively); //As it could be in a child
+                        if (!VRAMSize)
+                        {
+                            ValueInBytes = FALSE;
+                            VRAMSize = IORegistryEntrySearchCFProperty(Device, kIOServicePlane, CFSTR("VRAM,totalMB"), kCFAllocatorDefault, kIORegistryIterateRecursively); //As it could be in a child
+                        }
                         
-                        if (ValueInBytes)
-                            Size >>= 20;
-                        
-                        NSLog(@"Graphics: %s, %lluMB", CFDataGetBytePtr(Model), Size);
+                        if (VRAMSize)
+                        {
+                            mach_vm_size_t Size = 0;
+                            CFTypeID Type = CFGetTypeID(VRAMSize);
+                            if (Type == CFDataGetTypeID())
+                                Size = (CFDataGetLength(VRAMSize) == sizeof(uint32_t) ? (mach_vm_size_t)*(const uint32_t*)CFDataGetBytePtr(VRAMSize)
+                                        : *(const uint64_t*)CFDataGetBytePtr(VRAMSize));
+                            else if (Type == CFNumberGetTypeID())
+                                CFNumberGetValue(VRAMSize, kCFNumberSInt64Type, &Size);
+                            
+                            if (ValueInBytes)
+                                Size >>= 20;
+                            
+                            NSLog(@"Graphics: %s, %lluMB", CFDataGetBytePtr(Model), Size);
+                            
+                            CFRelease(VRAMSize);
+                            CFRelease(Model);
+                            CFRelease(Name);
+                            IOObjectRelease(Iterator);
+                            return Size;
+                        }
+                        else
+                            NSLog(@"%s : Unknown VRAM Size\n", CFDataGetBytePtr(Model));
                         
                         CFRelease(Model);
-                        return Size;
-                    }
-                    else
-                        NSLog(@"%s : Unknown VRAM Size\n", CFDataGetBytePtr(Model));
-                    
-                    
-                    CFRelease(Model);
-                } // if Model
-            }
-            
-            CFRelease(Name);
-        } // if Name
-    } // for
-    
+                    } // if Model
+                }
+                
+                CFRelease(Name);
+            } // if Name
+        } // for
+        IOObjectRelease(Iterator);
+    }
+
+    // Fallback for Apple Silicon (unified memory) or Macs without PCI display entries
+    id<MTLDevice> metalDevice = MTLCreateSystemDefaultDevice();
+    if (metalDevice)
+    {
+        mach_vm_size_t sizeMB = (mach_vm_size_t)([metalDevice recommendedMaxWorkingSetSize] >> 20);
+        NSLog(@"Graphics (Metal): %@, %lluMB", [metalDevice name], sizeMB);
+        [metalDevice release];
+        return sizeMB;
+    }
+
     return 0;
 }
 
 + (long) vramSize
 {
-	int					i = 0;
-	short				MAXDISPLAYS = 8;
-	io_service_t		dspPorts[MAXDISPLAYS];
-	CGDirectDisplayID   displays[MAXDISPLAYS];
-	CFTypeRef			typeCode;
-	CGDisplayCount		displayCount = 0;
-	
-	// First we're going to grab the online displays
-	CGGetOnlineDisplayList(MAXDISPLAYS, displays, &displayCount);
-	
-    if( displayCount <= 0)
-        return 0;
-    
-	// Now we iterate through them
-	for(i = 0; i < displayCount; i++)
-		dspPorts[i] = CGDisplayIOServicePort(displays[i]);
-
-	// Ask for the physical size of VRAM of the primary display
-	typeCode = IORegistryEntryCreateCFProperty(dspPorts[0], CFSTR("IOFBMemorySize"), kCFAllocatorDefault, kNilOptions);
-	
-	// Validate our data and make sure we're getting the right type
-	if(typeCode)
+	mach_vm_size_t vramMB = [self GPUModelVRAMInfo];
+	if (vramMB > 0)
 	{
-		SInt32 vramStorage = 0;
-		// Convert this to a useable number
-		
-		if( CFGetTypeID(typeCode) == CFNumberGetTypeID())
-			CFNumberGetValue(typeCode, kCFNumberSInt32Type, &vramStorage);
-		
-		CFRelease( typeCode);
-		
-		return vramStorage;
+		uint64_t bytes = vramMB * 1024ULL * 1024ULL;
+		return (bytes > (uint64_t)LONG_MAX) ? LONG_MAX : (long)bytes;
 	}
-	
 	return 0;
 }
 

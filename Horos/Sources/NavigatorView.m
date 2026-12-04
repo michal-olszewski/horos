@@ -134,6 +134,11 @@ static float deg2rad = M_PI/180.0;
 {
 	NSOpenGLPixelFormatAttribute attrs[] = { NSOpenGLPFADoubleBuffer, NSOpenGLPFADepthSize, (NSOpenGLPixelFormatAttribute)32, 0};
 	NSOpenGLPixelFormat* pixFmt = [[[NSOpenGLPixelFormat alloc] initWithAttributes:attrs] autorelease];
+	if (!pixFmt)
+	{
+		NSOpenGLPixelFormatAttribute fallbackAttrs[] = { NSOpenGLPFADoubleBuffer, NSOpenGLPFADepthSize, (NSOpenGLPixelFormatAttribute)24, 0};
+		pixFmt = [[[NSOpenGLPixelFormat alloc] initWithAttributes:fallbackAttrs] autorelease];
+	}
 	  
 	self = [super initWithFrame:frame pixelFormat:pixFmt];
 	

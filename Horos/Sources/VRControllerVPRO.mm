@@ -38,6 +38,7 @@
 =========================================================================*/
 
 #import "VRControllerVPRO.h"
+#import "OsiriXToolbar.h"
 #import "DCMView.h"
 #import "dicomFile.h"
 #import "NSFullScreenWindow.h"
@@ -1215,8 +1216,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"Shading Properties", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: shadingView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([shadingView frame]), NSHeight([shadingView frame]))];
+	[OsiriXToolbar configureCustomView: shadingView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqual: EngineToolbarItemIdentifier]) {
      // Set up the standard properties 
@@ -1225,8 +1225,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"Engine Properties", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: engineView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([engineView frame]), NSHeight([engineView frame]))];
+	[OsiriXToolbar configureCustomView: engineView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqual: PerspectiveToolbarItemIdentifier]) {
      // Set up the standard properties 
@@ -1235,8 +1234,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"Perspective Properties",nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: perspectiveView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([perspectiveView frame]), NSHeight([perspectiveView frame]))];
+	[OsiriXToolbar configureCustomView: perspectiveView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqual: QTExportToolbarItemIdentifier]) {
         
@@ -1344,9 +1342,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"Change the WL/WW & CLUT & Opacity", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: WLWWView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
+	[OsiriXToolbar configureCustomView: WLWWView forToolbarItem: toolbarItem];
         
         [[wlwwPopup cell] setUsesItemFromMenu:YES];
     }
@@ -1357,9 +1353,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"4D Player", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: movieView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([movieView frame]), NSHeight([movieView frame]))];
-	[toolbarItem setMaxSize:NSMakeSize(NSWidth([movieView frame]),NSHeight([movieView frame]))];
+	[OsiriXToolbar configureCustomView: movieView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqual: ScissorStateToolbarItemIdentifier]) {
 	// Set up the standard properties 
@@ -1368,9 +1362,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"3D Scissor State", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: scissorStateView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([scissorStateView frame]), NSHeight([scissorStateView frame]))];
-	[toolbarItem setMaxSize:NSMakeSize(NSWidth([scissorStateView frame]), NSHeight([scissorStateView frame]))];
+	[OsiriXToolbar configureCustomView: scissorStateView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqual: BlendingToolbarItemIdentifier]) {
 	// Set up the standard properties 
@@ -1379,9 +1371,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"Fusion Mode and Percentage", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: BlendingView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([BlendingView frame]), NSHeight([BlendingView frame]))];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([BlendingView frame]), NSHeight([BlendingView frame]))];
+	[OsiriXToolbar configureCustomView: BlendingView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqualToString: ModeToolbarItemIdentifier]) {
 		 // Set up the standard properties 
@@ -1390,8 +1380,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 		 [toolbarItem setToolTip: NSLocalizedString(@"Rendering Mode",nil)];
 		 
 		 // Use a custom view, a text field, for the search item 
-		 [toolbarItem setView: modeView];
-		 [toolbarItem setMinSize:NSMakeSize(NSWidth([modeView frame]), NSHeight([modeView frame]))];
+		 [OsiriXToolbar configureCustomView: modeView forToolbarItem: toolbarItem];
 	 }
 	 else if([itemIdent isEqual: ToolsToolbarItemIdentifier]) {
 	// Set up the standard properties 
@@ -1400,9 +1389,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 	[toolbarItem setToolTip: NSLocalizedString(@"Change the mouse function", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: toolsView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
-	[toolbarItem setMaxSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
+	[OsiriXToolbar configureCustomView: toolsView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqual: FlyThruToolbarItemIdentifier]) {
 	// Set up the standard properties 
@@ -1420,6 +1407,7 @@ static float	savedambient, saveddiffuse, savedspecular, savedspecularpower;
 			[toolbarItem release];
 			toolbarItem = nil;
 		}
+     [OsiriXToolbar normalizeToolbarItem: toolbarItem];
      return [toolbarItem autorelease];
 }
 

@@ -40,6 +40,8 @@
 @interface NSImage (OsiriX)
 
 -(NSData*)JPEGRepresentationWithQuality:(CGFloat)quality;
+/** Return a copy scaled proportionally so its largest dimension is at most maxDimension, or self if already within bounds. */
+-(NSImage *)horos_imageScaledToMaxDimension:(CGFloat)maxDimension;
 
 @end
 

@@ -1624,9 +1624,15 @@ XYZ ArbitraryRotate(XYZ p,double theta,XYZ r)
 						if( thickSlabMode == 2) vmaxNoAltivec(imResult,im,imResult, height * width);
 						else vminNoAltivec(imResult,im,imResult, height * width);
 					}
-					#else
+					#elif __arm64__
+					if( thickSlabMode == 2) vmaxARM((vFloat*) imResult, (vFloat*)im, (vFloat*)imResult, height * width);
+					else vminARM((vFloat*)imResult, (vFloat*)im, (vFloat*)imResult, height * width);
+					#elif __i386__ || __x86_64__
 					if( thickSlabMode == 2) vmaxIntel((vFloat*) imResult, (vFloat*)im, (vFloat*)imResult, height * width);
 					else vminIntel((vFloat*)imResult, (vFloat*)im, (vFloat*)imResult, height * width);
+					#else
+					if( thickSlabMode == 2) vmaxNoAltivec(imResult,im,imResult, height * width);
+					else vminNoAltivec(imResult,im,imResult, height * width);
 					#endif
 				break;
 			}

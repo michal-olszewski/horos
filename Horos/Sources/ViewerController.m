@@ -6306,9 +6306,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Change the frame rate speed", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: speedView];
-        [toolbarItem setMinSize:NSMakeSize(100, NSHeight([speedView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(200,NSHeight([speedView frame]))];
+        [OsiriXToolbar configureCustomView: speedView forToolbarItem: toolbarItem minWidth: 100 maxWidth: 200 height: NSHeight([speedView frame])];
         
         // By default, in text only mode, a custom items label will be shown as disabled text, but you can provide a
         // custom menu of your own by using <item> setMenuFormRepresentation]
@@ -6329,9 +6327,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"4D Series Controller", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: movieView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([movieView frame]), NSHeight([movieView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([movieView frame]),NSHeight([movieView frame]))];
+        [OsiriXToolbar configureCustomView: movieView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: SerieToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -6340,9 +6336,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Next/Previous Series", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: serieView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([serieView frame]), NSHeight([serieView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([serieView frame]),NSHeight([serieView frame]))];
+        [OsiriXToolbar configureCustomView: serieView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: PatientToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -6351,9 +6345,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Next/Previous Patient", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: patientView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([patientView frame]), NSHeight([patientView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([patientView frame]), NSHeight([patientView frame]))];
+        [OsiriXToolbar configureCustomView: patientView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: SubtractionToolbarItemIdentifier])
     {
@@ -6363,9 +6355,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Subtraction module", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: subCtrlView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([subCtrlView frame]), NSHeight([subCtrlView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([subCtrlView frame]),NSHeight([subCtrlView frame]))];
+        [OsiriXToolbar configureCustomView: subCtrlView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: WLWWToolbarItemIdentifier]) {
         //	NSMenu *submenu = nil;
@@ -6377,9 +6367,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Modify WL/WW & CLUT", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: WLWWView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
+        [OsiriXToolbar configureCustomView: WLWWView forToolbarItem: toolbarItem];
         
         // Pulldown that doesnt change item
         //        [[wlwwPopup cell] setBezelStyle:NSSmallIconButtonBezelStyle];
@@ -6397,9 +6385,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Apply a convolution filter", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: ConvView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([ConvView frame]), NSHeight([ConvView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([ConvView frame]), NSHeight([ConvView frame]))];
+        [OsiriXToolbar configureCustomView: ConvView forToolbarItem: toolbarItem];
         
         [[convPopup cell] setUsesItemFromMenu:YES];
         //	[convPopup setMenu: convViewMenu];
@@ -6415,9 +6401,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Change Thick Slab mode and number", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: FusionView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([FusionView frame]), NSHeight([FusionView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([FusionView frame]) + 200, NSHeight([FusionView frame]))];
+        [OsiriXToolbar configureCustomView: FusionView forToolbarItem: toolbarItem minWidth: NSWidth([FusionView frame]) maxWidth: NSWidth([FusionView frame]) + 200 height: NSHeight([FusionView frame])];
     }
     else if([itemIdent isEqualToString: StatusToolbarItemIdentifier])
     {
@@ -6426,9 +6410,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Status & Comments", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: StatusView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([StatusView frame]), NSHeight([FusionView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([StatusView frame]), NSHeight([FusionView frame]))];
+        [OsiriXToolbar configureCustomView: StatusView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: BlendingToolbarItemIdentifier])
     {
@@ -6438,9 +6420,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Fusion Mode and Percentage", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: BlendingView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([BlendingView frame]), NSHeight([BlendingView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([BlendingView frame]), NSHeight([BlendingView frame]))];
+        [OsiriXToolbar configureCustomView: BlendingView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: RGBFactorToolbarItemIdentifier])
     {
@@ -6449,9 +6429,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"RGB Factors", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: RGBFactorsView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([RGBFactorsView frame]), NSHeight([RGBFactorsView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([RGBFactorsView frame]), NSHeight([RGBFactorsView frame]))];
+        [OsiriXToolbar configureCustomView: RGBFactorsView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: OrientationToolbarItemIdentifier])
     {
@@ -6460,9 +6438,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Orientation", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: orientationView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([orientationView frame]), NSHeight([orientationView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([orientationView frame]), NSHeight([orientationView frame]))];
+        [OsiriXToolbar configureCustomView: orientationView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: SeriesPopupToolbarItemIdentifier])
     {
@@ -6470,9 +6446,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Series Selection", nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"Series Selection", nil)];
         
-        [toolbarItem setView: seriesPopupView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([seriesPopupView frame]), NSHeight([seriesPopupView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([seriesPopupView frame]), NSHeight([seriesPopupView frame]))];
+        [OsiriXToolbar configureCustomView: seriesPopupView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: WindowsTilingToolbarItemIdentifier])
     {
@@ -6481,9 +6455,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Windows Tiling", nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"Windows Tiling", nil)];
         
-        [toolbarItem setView: windowsTiling];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([windowsTiling frame]), NSHeight([windowsTiling frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([windowsTiling frame]), NSHeight([windowsTiling frame]))];
+        [OsiriXToolbar configureCustomView: windowsTiling forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: AnnotationsToolbarItemIdentifier])
     {
@@ -6492,9 +6464,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Annotations", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: annotations];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([annotations frame]), NSHeight([annotations frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([annotations frame]), NSHeight([annotations frame]))];
+        [OsiriXToolbar configureCustomView: annotations forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: ShutterToolbarItemIdentifier])
     {
@@ -6503,9 +6473,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Shutter", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: shutterView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([shutterView frame]), NSHeight([shutterView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([shutterView frame]), NSHeight([shutterView frame]))];
+        [OsiriXToolbar configureCustomView: shutterView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: PropagateSettingsToolbarItemIdentifier])
     {
@@ -6514,9 +6482,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Propagate", nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"Propagate settings (WL/WW, zoom, ...)", nil)];
         
-        [toolbarItem setView: propagateSettingsView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([propagateSettingsView frame]), NSHeight([propagateSettingsView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([propagateSettingsView frame]), NSHeight([propagateSettingsView frame]))];
+        [OsiriXToolbar configureCustomView: propagateSettingsView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: ReconstructionToolbarItemIdentifier])
     {
@@ -6526,9 +6492,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"2D/3D Reconstruction Tools", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: ReconstructionView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([ReconstructionView frame]), NSHeight([ReconstructionView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([ReconstructionView frame]), NSHeight([ReconstructionView frame]))];
+        [OsiriXToolbar configureCustomView: ReconstructionView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: KeyImagesToolbarItemIdentifier])
     {
@@ -6537,9 +6501,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Key Images", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: keyImages];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([keyImages frame]), NSHeight([keyImages frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([keyImages frame]), NSHeight([keyImages frame]))];
+        [OsiriXToolbar configureCustomView: keyImages forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: ToolsToolbarItemIdentifier]) {
         // Set up the standard properties
@@ -6548,9 +6510,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setToolTip: NSLocalizedString(@"Change the mouse button function", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: toolsView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([toolsView frame]),NSHeight([toolsView frame]))];
+        [OsiriXToolbar configureCustomView: toolsView forToolbarItem: toolbarItem];
         
     }
     else if ([itemIdent isEqualToString: FlipVerticalToolbarItemIdentifier]) {
@@ -6603,9 +6563,7 @@ static ViewerController *draggedController = nil;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Display type", nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"Display type", nil)];
         
-        [toolbarItem setView: display12bitToolbarItemView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([display12bitToolbarItemView frame]), NSHeight([display12bitToolbarItemView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([display12bitToolbarItemView frame]),NSHeight([display12bitToolbarItemView frame]))];
+        [OsiriXToolbar configureCustomView: display12bitToolbarItemView forToolbarItem: toolbarItem];
     }
     else if([itemIdent isEqualToString: CobbAngleToolbarItemIdentifier])
     {
@@ -6670,10 +6628,7 @@ static ViewerController *draggedController = nil;
         }
     }
     
-    //    [toolbarItem setMinSize: NSMakeSize( toolbarItem.minSize.width, 53)];
-    //    [toolbarItem setMaxSize: NSMakeSize( toolbarItem.maxSize.width, 53)];
-    //
-    //    [toolbarItem.view setFrameSize: NSMakeSize( toolbarItem.view.frame.size.width, 53)];
+    [OsiriXToolbar normalizeToolbarItem: toolbarItem];
     
     return toolbarItem;
 }
@@ -7691,7 +7646,7 @@ static ViewerController *draggedController = nil;
             }
         if (samestudyviewer) {
             [imageView setSyncRelativeDiff:[[samestudyviewer imageView] syncRelativeDiff]];
-            [[self findSyncSeriesButton] setImage: [NSImage imageNamed: @"SyncLock.pdf"]];
+            [OsiriXToolbar setScaledImage: [NSImage imageNamed: @"SyncLock.pdf"] forToolbarItem: [self findSyncSeriesButton]];
             [imageView setSyncSeriesIndex: 0];
             wedidsomethingsmart = YES;
         }
@@ -16492,13 +16447,13 @@ static float oldsetww, oldsetwl;
             float offset = [(DCMPix*)[[imageView dcmPixList] objectAtIndex:[imageView  curImage]] sliceLocation] - [sliceLocation floatValue];
             
             [imageView setSyncRelativeDiff:offset];
-            [[self findSyncSeriesButton] setImage: [NSImage imageNamed: @"SyncLock.pdf"]];
+            [OsiriXToolbar setScaledImage: [NSImage imageNamed: @"SyncLock.pdf"] forToolbarItem: [self findSyncSeriesButton]];
             
             [imageView setSyncSeriesIndex: 0];
         }
         else
         {
-            [[self findSyncSeriesButton] setImage: [NSImage imageNamed: SyncSeriesToolbarItemIdentifier]];
+            [OsiriXToolbar setScaledImage: [NSImage imageNamed: SyncSeriesToolbarItemIdentifier] forToolbarItem: [self findSyncSeriesButton]];
             [imageView setSyncSeriesIndex: -1];
         }
     }
@@ -16506,11 +16461,11 @@ static float oldsetww, oldsetwl;
     {
         if( [imageView syncro] != syncroOFF)
         {
-            [[self findSyncSeriesButton] setImage: [NSImage imageNamed: @"SyncLock.pdf"]];
+            [OsiriXToolbar setScaledImage: [NSImage imageNamed: @"SyncLock.pdf"] forToolbarItem: [self findSyncSeriesButton]];
         }
         else
         {
-            [[self findSyncSeriesButton] setImage: [NSImage imageNamed: SyncSeriesToolbarItemIdentifier]];
+            [OsiriXToolbar setScaledImage: [NSImage imageNamed: SyncSeriesToolbarItemIdentifier] forToolbarItem: [self findSyncSeriesButton]];
         }
     }
 }
@@ -16534,7 +16489,7 @@ static float oldsetww, oldsetwl;
         
         for( ViewerController *v in [ViewerController getDisplayed2DViewers])
         {
-            [[v findSyncSeriesButton] setImage: [NSImage imageNamed: @"SyncLock.pdf"]];
+            [OsiriXToolbar setScaledImage: [NSImage imageNamed: @"SyncLock.pdf"] forToolbarItem: [v findSyncSeriesButton]];
             [v.imageView setSyncSeriesIndex: 0];
         }
     }
@@ -22586,16 +22541,14 @@ static float oldsetww, oldsetwl;
     if (!studySelected.reportURL && templatesArray.count > 1)
     {
         [reportTemplatesImageView setImage:[self reportIcon]];
-        [item setView:reportTemplatesView];
-        [item setMinSize:NSMakeSize(NSWidth([reportTemplatesView frame]), NSHeight([reportTemplatesView frame]))];
-        [item setMaxSize:NSMakeSize(NSWidth([reportTemplatesView frame]), NSHeight([reportTemplatesView frame]))];
+        [OsiriXToolbar configureCustomView:reportTemplatesView forToolbarItem:item];
     }
     else
     {
-        [item setImage:[self reportIcon]];
+        [OsiriXToolbar setScaledImage:[self reportIcon] forToolbarItem:item];
     }
 #else
-    [item setImage: [NSImage imageNamed: @"Report.icns"]];
+    [OsiriXToolbar setScaledImage:[NSImage imageNamed: @"Report.icns"] forToolbarItem:item];
 #endif
 }
 

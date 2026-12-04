@@ -14,6 +14,7 @@
 
 #include <Accelerate/Accelerate.h>
 #import "LLMPRViewer.h"
+#import "OsiriXToolbar.h"
 #import "LLSubtraction.h"
 #import "LLMPRView.h"
 #import "LLDCMView.h"
@@ -835,9 +836,7 @@ static NSString*	ParameterPanelToolbarItemIdentifier		= @"3D";
 		[toolbarItem setToolTip:NSLocalizedString( @"Change the mouse function",nil)];
 		
 		// Use a custom view, a text field, for the search item 
-		[toolbarItem setView: toolsView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
+		[OsiriXToolbar configureCustomView: toolsView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqualToString: WLWWToolbarItemIdentifier])
 	{
@@ -847,9 +846,7 @@ static NSString*	ParameterPanelToolbarItemIdentifier		= @"3D";
 		[toolbarItem setToolTip: NSLocalizedString(@"Modify WL/WW & CLUT", nil)];
 		
 		// Use a custom view, a text field, for the search item 
-		[toolbarItem setView: WLWWView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
+		[OsiriXToolbar configureCustomView: WLWWView forToolbarItem: toolbarItem];
 
 		[[wlwwPopup cell] setUsesItemFromMenu:YES];
 	}
@@ -859,9 +856,7 @@ static NSString*	ParameterPanelToolbarItemIdentifier		= @"3D";
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"Thick Slab", @"Thick Slab")];
 		
 		// Use a custom view, a text field, for the search item 
-		[toolbarItem setView: ThickSlabView];
-	//	[toolbarItem setMinSize:NSMakeSize(NSWidth([ThickSlabView frame]), NSHeight([ThickSlabView frame]))];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([ThickSlabView frame]) + 200, NSHeight([ThickSlabView frame]))];
+		[OsiriXToolbar configureCustomView: ThickSlabView forToolbarItem: toolbarItem minWidth: NSWidth([ThickSlabView frame]) maxWidth: NSWidth([ThickSlabView frame]) + 200 height: NSHeight([ThickSlabView frame])];
     }
 	else if([itemIdent isEqualToString: Produce2DResultToolbarItemIdentifier]) {
 		// Set up the standard properties 
@@ -895,6 +890,7 @@ static NSString*	ParameterPanelToolbarItemIdentifier		= @"3D";
 			[toolbarItem release];
 			toolbarItem = nil;
 		}
+     [OsiriXToolbar normalizeToolbarItem: toolbarItem];
      return [toolbarItem autorelease];
 }
 

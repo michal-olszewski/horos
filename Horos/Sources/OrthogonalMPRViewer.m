@@ -36,6 +36,7 @@
  ============================================================================*/
 
 #import "OrthogonalMPRViewer.h"
+#import "OsiriXToolbar.h"
 #import "OrthogonalMPRPETCTViewer.h"
 #import "OpacityTransferView.h"
 #include <OpenGL/CGLCurrent.h>
@@ -1059,9 +1060,7 @@ static SyncSeriesScope globalSyncSeriesScope;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Mouse button function",nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: toolsView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([toolsView frame]),NSHeight([toolsView frame]))];
+        [OsiriXToolbar configureCustomView: toolsView forToolbarItem: toolbarItem];
         
     }
     else if([itemIdent isEqualToString: ThickSlabToolbarItemIdentifier]) {
@@ -1070,9 +1069,7 @@ static SyncSeriesScope globalSyncSeriesScope;
         [toolbarItem setPaletteLabel: NSLocalizedString(@"Thick Slab", @"Thick Slab")];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: ThickSlabView];
-        //	[toolbarItem setMinSize:NSMakeSize(NSWidth([ThickSlabView frame]), NSHeight([ThickSlabView frame]))];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([ThickSlabView frame]) + 200, NSHeight([ThickSlabView frame]))];
+        [OsiriXToolbar configureCustomView: ThickSlabView forToolbarItem: toolbarItem minWidth: NSWidth([ThickSlabView frame]) maxWidth: NSWidth([ThickSlabView frame]) + 200 height: NSHeight([ThickSlabView frame])];
     }
     //	 else if([itemIdent isEqualToString: BlendingToolbarItemIdentifier]) {
     //	// Set up the standard properties
@@ -1167,9 +1164,7 @@ static SyncSeriesScope globalSyncSeriesScope;
         [toolbarItem setToolTip: NSLocalizedString(@"Modify WL/WW & CLUT", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: WLWWView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([WLWWView frame]), NSHeight([WLWWView frame]))];
+        [OsiriXToolbar configureCustomView: WLWWView forToolbarItem: toolbarItem];
         
         [[wlwwPopup cell] setUsesItemFromMenu:YES];
     }
@@ -1180,9 +1175,7 @@ static SyncSeriesScope globalSyncSeriesScope;
         [toolbarItem setToolTip: NSLocalizedString(@"4D Series Controller", nil)];
         
         // Use a custom view, a text field, for the search item
-        [toolbarItem setView: movieView];
-        [toolbarItem setMinSize:NSMakeSize(NSWidth([movieView frame]), NSHeight([movieView frame]))];
-        [toolbarItem setMaxSize:NSMakeSize(NSWidth([movieView frame]),NSHeight([movieView frame]))];
+        [OsiriXToolbar configureCustomView: movieView forToolbarItem: toolbarItem];
     }
     else if ([itemIdent isEqualToString: SyncSeriesToolbarItemIdentifier])
     {
@@ -1202,6 +1195,7 @@ static SyncSeriesScope globalSyncSeriesScope;
         }
     }
     
+    [OsiriXToolbar normalizeToolbarItem: toolbarItem];
     return toolbarItem;
 }
 

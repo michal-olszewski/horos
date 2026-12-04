@@ -36,6 +36,7 @@
  ============================================================================*/
 
 #import "SRController.h"
+#import "OsiriXToolbar.h"
 #import "DCMView.h"
 #import "Photos.h"
 #import "SRView.h"
@@ -701,9 +702,7 @@ static NSString*	BackgroundColorViewToolbarItemIdentifier		= @"BackgroundColorVi
 	[toolbarItem setLabel: NSLocalizedString(@"Export 3D-SR",nil)];
 	[toolbarItem setPaletteLabel:NSLocalizedString( @"Export 3D-SR",nil)];
         [toolbarItem setToolTip: NSLocalizedString(@"Export this series in a 3D file format",nil)];
-	[toolbarItem setView: export3DView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([export3DView frame]), NSHeight([export3DView frame]))];
-	[toolbarItem setMaxSize:NSMakeSize(NSWidth([export3DView frame]), NSHeight([export3DView frame]))];
+	[OsiriXToolbar configureCustomView: export3DView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: SRSettingsToolbarItemIdentifier]) {
 	
@@ -737,9 +736,7 @@ static NSString*	BackgroundColorViewToolbarItemIdentifier		= @"BackgroundColorVi
 	[toolbarItem setLabel:NSLocalizedString( @"Mouse button function",nil)];
 	[toolbarItem setPaletteLabel:NSLocalizedString( @"Mouse button function",nil)];
 	
-	[toolbarItem setView: toolsView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
-	[toolbarItem setMaxSize:NSMakeSize(NSWidth([toolsView frame]), NSHeight([toolsView frame]))];
+	[OsiriXToolbar configureCustomView: toolsView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqualToString: FlyThruToolbarItemIdentifier]) {
 	// Set up the standard properties 
@@ -769,8 +766,7 @@ static NSString*	BackgroundColorViewToolbarItemIdentifier		= @"BackgroundColorVi
 	[toolbarItem setToolTip: NSLocalizedString(@"Perspective Properties",nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: perspectiveView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([perspectiveView frame]), NSHeight([perspectiveView frame]))];
+	[OsiriXToolbar configureCustomView: perspectiveView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: ROIManagerToolbarItemIdentifier]) {
         
@@ -796,9 +792,7 @@ static NSString*	BackgroundColorViewToolbarItemIdentifier		= @"BackgroundColorVi
 	[toolbarItem setPaletteLabel: NSLocalizedString(@"Color", nil)];
 	[toolbarItem setToolTip: NSLocalizedString(@"Background Color", nil)];
 	
-	[toolbarItem setView: BackgroundColorView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([BackgroundColorView frame]), NSHeight([BackgroundColorView frame]))];
-	[toolbarItem setMaxSize:NSMakeSize(NSWidth([BackgroundColorView frame]), NSHeight([BackgroundColorView frame]))];
+	[OsiriXToolbar configureCustomView: BackgroundColorView forToolbarItem: toolbarItem];
     }
 	else if([itemIdent isEqualToString: OrientationsViewToolbarItemIdentifier]) {
 	// Set up the standard properties 
@@ -807,9 +801,7 @@ static NSString*	BackgroundColorViewToolbarItemIdentifier		= @"BackgroundColorVi
 	[toolbarItem setToolTip: NSLocalizedString(@"Orientations", nil)];
 	
 	// Use a custom view, a text field, for the search item 
-	[toolbarItem setView: OrientationsView];
-	[toolbarItem setMinSize:NSMakeSize(NSWidth([OrientationsView frame]), NSHeight([OrientationsView frame]))];
-	[toolbarItem setMaxSize:NSMakeSize(NSWidth([OrientationsView frame]), NSHeight([OrientationsView frame]))];
+	[OsiriXToolbar configureCustomView: OrientationsView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: ExportToolbarItemIdentifier]) {
         
@@ -836,6 +828,7 @@ static NSString*	BackgroundColorViewToolbarItemIdentifier		= @"BackgroundColorVi
         }
     }
     
+    [OsiriXToolbar normalizeToolbarItem: toolbarItem];
     return toolbarItem;
 }
 

@@ -40,6 +40,7 @@
 #endif
 
 #import "XMLController.h"
+#import "OsiriXToolbar.h"
 #import "XMLControllerDCMTKCategory.h"
 #import "WaitRendering.h"
 #import "DicomFile.h"
@@ -1562,9 +1563,7 @@ extern int delayedTileWindows;
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"DICOM Editing", nil)];
 		[toolbarItem setToolTip: NSLocalizedString(@"DICOM Editing", nil)];
 		
-		[toolbarItem setView: dicomEditingView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([dicomEditingView frame]), NSHeight([dicomEditingView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([dicomEditingView frame]), NSHeight([dicomEditingView frame]))];
+		[OsiriXToolbar configureCustomView: dicomEditingView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: SearchToolbarItemIdentifier])
 	{
@@ -1572,9 +1571,7 @@ extern int delayedTileWindows;
 		[toolbarItem setPaletteLabel: NSLocalizedString(@"Search", nil)];
 		[toolbarItem setToolTip: NSLocalizedString(@"Search", nil)];
 		
-		[toolbarItem setView: searchView];
-		[toolbarItem setMinSize:NSMakeSize(NSWidth([searchView frame]), NSHeight([searchView frame]))];
-		[toolbarItem setMaxSize:NSMakeSize(NSWidth([searchView frame]), NSHeight([searchView frame]))];
+		[OsiriXToolbar configureCustomView: searchView forToolbarItem: toolbarItem];
     }
 	else if ([itemIdent isEqualToString: ExportTextToolbarItemIdentifier]) {
 		[toolbarItem setLabel: NSLocalizedString(@"Export Text", nil)];
@@ -1633,6 +1630,7 @@ extern int delayedTileWindows;
         }
     }
 	
+    [OsiriXToolbar normalizeToolbarItem: toolbarItem];
     return toolbarItem;
 }
 

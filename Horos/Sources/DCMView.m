@@ -6510,6 +6510,11 @@ NSInteger studyCompare(ViewerController *v1, ViewerController *v2, void *context
     NSOpenGLPixelFormat* pixFmt = [[[NSOpenGLPixelFormat alloc] initWithAttributes:attrs] autorelease];
     if ( !pixFmt )
     {
+        NSOpenGLPixelFormatAttribute fallbackAttrs[] = { NSOpenGLPFADoubleBuffer, NSOpenGLPFADepthSize, (NSOpenGLPixelFormatAttribute)24, NSOpenGLPFANoRecovery, 0};
+        pixFmt = [[[NSOpenGLPixelFormat alloc] initWithAttributes:fallbackAttrs] autorelease];
+    }
+    if ( !pixFmt )
+    {
         //        NSRunCriticalAlertPanel(NSLocalizedString(@"OPENGL ERROR",nil), NSLocalizedString(@"Not able to run Quartz Extreme: OpenGL+Quartz. Update your video hardware!",nil), NSLocalizedString(@"OK",nil), nil, nil);
         //		exit(1);
     }

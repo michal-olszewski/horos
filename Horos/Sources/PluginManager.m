@@ -595,6 +595,10 @@ BOOL gPluginsAlertAlreadyDisplayed = NO;
             
             if( plugin == nil)
                 NSLog( @"**** Bundle opening failed for plugin: %@", [path stringByAppendingPathComponent:name]);
+#if __arm64__
+            else if (![[plugin executableArchitectures] containsObject:@(NSBundleExecutableArchitectureARM64)])
+                NSLog( @"**** Skipping plugin %@: missing arm64 architecture", [path stringByAppendingPathComponent:name]);
+#endif
             else
             {
                 if (![plugin load])

@@ -34,8 +34,15 @@ mv "$cmake_dir" "$cmake_dir.tmp"
 rm -Rf "$cmake_dir.tmp" "$install_dir.tmp"
 mkdir -p "$cmake_dir"; cd "$cmake_dir"
 
+mkdir -p "$cmake_dir/compat_include" "$cmake_dir/compat_eigen"
+echo '#include <math.h>' > "$cmake_dir/compat_include/fp.h"
+rsync -a --delete "$PROJECT_DIR/$TARGET_NAME/ThirdParty/eigen/vtkeigen/eigen/" "$cmake_dir/compat_eigen/Eigen/"
+sed -i '' 's/trt\.derived()/trt/g' "$cmake_dir/compat_eigen/Eigen/src/Core/Transpositions.h"
+
 args=("$PROJECT_DIR/$TARGET_NAME") # -G Xcode
-cxxfs=( -w -fvisibility=default )
+args+=(-DVTK_USE_SYSTEM_EIGEN=ON -DEIGEN3_INCLUDE_DIR="$cmake_dir/compat_eigen")
+cfs=( -w -fvisibility=default -DDARWIN_NO_CARBON -isystem "$cmake_dir/compat_include" )
+cxxfs=( -w -fvisibility=default -isystem "$cmake_dir/compat_include" )
 args+=(-DVTK_USE_X:BOOL=OFF)
 args+=(-DVTK_USE_COCOA:BOOL=ON)
 #args+=(-DVTK_USE_64BITS_IDS=ON) 
@@ -94,6 +101,11 @@ for i in "${!cxxfs[@]}"; do
     fi
 done
 cxxfs+=( -std=c++11 )
+
+if [ ${#cfs[@]} -ne 0 ]; then
+    cfss="${cfs[@]}"
+    args+=(-DCMAKE_C_FLAGS="$cfss")
+fi
 
 if [ ${#cxxfs[@]} -ne 0 ]; then
     cxxfss="${cxxfs[@]}"

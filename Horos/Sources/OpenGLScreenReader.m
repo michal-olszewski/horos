@@ -203,10 +203,6 @@
 		
 		// Specify attributes of the GL graphics context
 		NSOpenGLPixelFormatAttribute attributes[] = {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-            NSOpenGLPFAFullScreen,
-#pragma clang diagnostic pop
             NSOpenGLPFAScreenMask,
 			CGDisplayIDToOpenGLDisplayMask(kCGDirectMainDisplay),
 			(NSOpenGLPixelFormatAttribute) 0

@@ -249,6 +249,33 @@ static float backgroundInset = 1.5;
 
 @implementation KBPopUpToolbarItem
 
+static NSImage *KBScaledImageToMaxDimension(NSImage *image, CGFloat maxDimension)
+{
+	if (!image || maxDimension <= 0.0)
+		return nil;
+
+	NSSize size = [image size];
+	NSSize targetSize;
+	if (size.width <= 0.0 || size.height <= 0.0)
+	{
+		targetSize = NSMakeSize(maxDimension, maxDimension);
+	}
+	else if (size.width <= maxDimension && size.height <= maxDimension)
+	{
+		targetSize = size;
+	}
+	else
+	{
+		CGFloat scale = maxDimension / MAX(size.width, size.height);
+		targetSize = NSMakeSize(floor(size.width * scale + 0.5),
+								floor(size.height * scale + 0.5));
+	}
+
+	NSImage *copy = [[image copy] autorelease];
+	[copy setSize:targetSize];
+	return copy;
+}
+
 - (id)initWithItemIdentifier:(NSString *)ident
 {
 	if (self = [super initWithItemIdentifier:ident])
@@ -260,8 +287,11 @@ static float backgroundInset = 1.5;
         [button setImagePosition: NSImageLeft];
         [button setTitle:@""];
 		[self setView:button];
-		[self setMinSize:NSMakeSize(42,32)];
-		[self setMaxSize:NSMakeSize(42,32)];
+		[button setTranslatesAutoresizingMaskIntoConstraints:NO];
+		[NSLayoutConstraint activateConstraints:@[
+			[[button widthAnchor] constraintEqualToConstant:42.0],
+			[[button heightAnchor] constraintEqualToConstant:32.0]
+		]];
         
     }
 	return self;
@@ -320,19 +350,15 @@ static float backgroundInset = 1.5;
 
 - (void)setImage:(NSImage *)anImage
 {
-	[regularImage autorelease];
-	[smallImage autorelease];
-	
-	regularImage = [anImage copy];
-    [regularImage setSize:NSMakeSize(32,32)];
-    
-	smallImage = [anImage copy];
-	[smallImage setSize:NSMakeSize(24,24)];
+	NSImage *newRegular = [KBScaledImageToMaxDimension(anImage, 32.0) retain];
+	NSImage *newSmall = [KBScaledImageToMaxDimension(anImage, 24.0) retain];
+	[regularImage release];
+	[smallImage release];
+	regularImage = newRegular;
+	smallImage = newSmall;
 
-	if ([[self toolbar] sizeMode] == NSToolbarSizeModeSmall)
-        anImage = smallImage;
-
-	[[self popupCell] setImage:anImage];
+	NSImage *activeImage = ([[self toolbar] sizeMode] == NSToolbarSizeModeSmall) ? smallImage : regularImage;
+	[[self popupCell] setImage:activeImage];
 }
 
 - (NSImage *)image
@@ -360,7 +386,7 @@ static float backgroundInset = 1.5;
 	{
 		[[self popupCell] setImage:smallImage];
 	}
-	else if (sizeMode == NSToolbarSizeModeRegular)
+	else
 	{
 		[[self popupCell] setImage:regularImage];
 	}
